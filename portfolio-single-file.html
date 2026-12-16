@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saima Shaikh — AI &amp; Data Science</title>
+  <meta
+    name="description"
+    content="Portfolio of Saima Shaikh — 2nd Year B.Tech AI & Data Science undergraduate at MET Bhujbal Knowledge City, Nashik."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+/* ==========================================================================
+   Saima Shaikh — Fresh Mint & Ice-White 3D Bento + Kinetic Typography
+   Ultra-clean Ice White + Crisp Emerald-Mint + Slate Ink. Zero Black Theme.
+   ========================================================================== */
+
+:root {
+  --bg-ice: #faf6ee;
+  --bg-white: #ffffff;
+  --bg-mint-soft: #f2ece1;
+  --bg-mint-pill: #eae1d0;
+  --bg-sky-soft: #f5efe4;
+
+  --ink: #0e0e0e;
+  --ink-2: #3f3d38;
+  --ink-3: #6e6a61;
+  --border: rgba(14, 14, 14, 0.1);
+  --border-mint: rgba(14, 14, 14, 0.28);
+
+  --mint: #141414;
+  --mint-dark: #0e0e0e;
+  --mint-deep: #0e0e0e;
+  --sky: #524e46;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-ice: 0 4px 20px rgba(14, 14, 14, 0.04), 0 1px 3px rgba(14, 14, 14, 0.04);
+  --shadow-lift: 0 18px 42px rgba(14, 14, 14, 0.1), 0 6px 16px rgba(14, 14, 14, 0.05);
+  --container: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-ice);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.container {
+  width: min(var(--container), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   LIVE 60FPS MINT FLUID CANVAS & CURSOR GLOW
+   ========================================================================== */
+.mint-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.studio-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #faf6ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 300;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  transition:
+    width 0.3s var(--ease-spring),
+    height 0.3s var(--ease-spring),
+    background-color 0.25s ease,
+    opacity 0.3s ease;
+}
+
+.studio-cursor__label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body.has-pointer .studio-cursor {
+  opacity: 0.9;
+}
+
+body.cursor-active .studio-cursor {
+  width: 38px;
+  height: 38px;
+  background: rgba(14, 14, 14, 0.12);
+  border: 1.5px solid var(--ink);
+}
+
+body.cursor-labeled .studio-cursor {
+  width: 66px;
+  height: 66px;
+  background: var(--ink);
+  border: 0;
+}
+
+body.cursor-labeled .studio-cursor__label {
+  opacity: 1;
+}
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle,
+    rgba(14, 14, 14, 0.06) 0%,
+    rgba(180, 165, 138, 0.08) 45%,
+    transparent 72%
+  );
+  transform: translate3d(-50%, -50%, 0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+body.has-pointer .studio-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #faf6ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 300;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  transition:
+    width 0.3s var(--ease-spring),
+    height 0.3s var(--ease-spring),
+    background-color 0.25s ease,
+    opacity 0.3s ease;
+}
+
+.studio-cursor__label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body.has-pointer .studio-cursor {
+  opacity: 0.9;
+}
+
+body.cursor-active .studio-cursor {
+  width: 38px;
+  height: 38px;
+  background: rgba(14, 14, 14, 0.12);
+  border: 1.5px solid var(--ink);
+}
+
+body.cursor-labeled .studio-cursor {
+  width: 66px;
+  height: 66px;
+  background: var(--ink);
+  border: 0;
+}
+
+body.cursor-labeled .studio-cursor__label {
+  opacity: 1;
+}
+
+.cursor-glow {
+  opacity: 1;
+}
+
+main,
+header,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Top Scroll Progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--mint-dark), var(--mint), var(--sky));
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 246, 238, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(14, 14, 14, 0.08);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(250, 246, 238, 0.94);
+  box-shadow: 0 8px 26px rgba(14, 14, 14, 0.06);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: -0.02em;
+}
+
+.brand__pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mint-dark), var(--sky));
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav__link {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+.nav__link.is-active,
+.nav__link:hover {
+  color: var(--ink);
+  background: var(--bg-mint-pill);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.54rem 1.15rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-cta:hover {
+  background: var(--mint-dark);
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  width: 16px;
+  height: 1.6px;
+  background: var(--ink);
+  transition: transform 0.26s var(--ease-spring);
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(3.3px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.3px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-white);
+}
+
+.mobile-drawer__inner {
+  width: min(var(--container), calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding: 1rem 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mobile-drawer__link {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.mobile-drawer__link:hover {
+  background: var(--bg-mint-soft);
+  color: var(--mint-deep);
+}
+
+.mobile-drawer__cta {
+  background: var(--mint-dark);
+  color: #ffffff;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero {
+  padding: clamp(2.4rem, 5.5vw, 4.8rem) 0 clamp(3.2rem, 6vw, 5rem);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(280px, 0.78fr);
+  gap: clamp(2rem, 5vw, 4.2rem);
+  align-items: center;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.92rem;
+  border-radius: 999px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-mint);
+  color: var(--mint-deep);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-ice);
+}
+
+.status-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  animation: mintPulse 2.3s infinite;
+}
+
+@keyframes mintPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.hero__title {
+  margin: 0 0 1.45rem;
+  font-size: clamp(2.85rem, 6vw, 5.35rem);
+  font-weight: 800;
+  line-height: 1.01;
+  letter-spacing: -0.042em;
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.mask-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  animation: maskRise 0.95s var(--ease-spring) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes maskRise {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.word-rotator {
+  display: inline-grid;
+  vertical-align: bottom;
+  padding: 0 0.2em 0.04em;
+  border-radius: 14px;
+  background: var(--bg-mint-pill);
+  color: var(--mint-deep);
+  overflow: hidden;
+}
+
+.word-rotator__item {
+  grid-area: 1 / 1;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(115%);
+  transition: transform 0.52s var(--ease-spring), opacity 0.22s ease;
+}
+
+.word-rotator__item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.word-rotator__item.is-leaving {
+  opacity: 0;
+  transform: translateY(-115%);
+  transition: transform 0.42s var(--ease-spring), opacity 0.18s ease;
+}
+
+.hero__lead {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 55ch;
+}
+
+.hero__lead strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.mint-trigger {
+  display: inline-flex;
+  padding: 0.08rem 0.6rem;
+  margin: 0 0.08rem;
+  border-radius: 999px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.94em;
+  color: var(--ink);
+  transition: all 0.25s var(--ease-spring);
+}
+
+.mint-trigger:hover,
+.mint-trigger.is-active {
+  background: var(--bg-mint-pill);
+  border-color: var(--border-mint);
+  color: var(--mint-deep);
+}
+
+.hero__insight-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  margin-bottom: 1.75rem;
+  max-width: 58ch;
+  box-shadow: var(--shadow-ice);
+}
+
+.hero__insight-badge {
+  padding: 0.24rem 0.6rem;
+  border-radius: 8px;
+  background: var(--bg-mint-soft);
+  color: var(--mint-deep);
+  font-weight: 600;
+}
+
+.hero__insight-text {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  transition: opacity 0.2s ease;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-mint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.86rem 1.55rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--mint-dark), var(--mint));
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.94rem;
+  box-shadow: 0 10px 26px rgba(5, 150, 105, 0.24);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.btn-mint:hover {
+  box-shadow: 0 14px 32px rgba(5, 150, 105, 0.32);
+}
+
+.btn-ice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.84rem 1.25rem;
+  border-radius: 999px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  box-shadow: var(--shadow-ice);
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+
+.btn-ice:hover {
+  border-color: var(--mint);
+  color: var(--mint-deep);
+}
+
+/* FRAMELESS TRANSPARENT CUTOUT PORTRAIT */
+.hero__portrait {
+  display: flex;
+  justify-content: center;
+}
+
+.portrait-stage {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portrait-aura {
+  position: absolute;
+  top: 8%;
+  width: 88%;
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 48% 44%,
+    rgba(218, 206, 184, 0.45) 0%,
+    rgba(14, 14, 14, 0.06) 52%,
+    transparent 76%
+  );
+  filter: blur(32px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.portrait-cutout {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  will-change: transform;
+}
+
+.portrait-img {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
+  filter: drop-shadow(0 20px 30px rgba(15, 23, 42, 0.1));
+  transition: transform 0.75s var(--ease-spring);
+}
+
+.portrait-cutout:hover .portrait-img {
+  transform: scale(1.025);
+}
+
+.floating-glass {
+  position: relative;
+  z-index: 2;
+  margin-top: -1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.68rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-mint);
+  box-shadow: var(--shadow-lift);
+}
+
+.floating-glass__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.floating-glass__title {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.floating-glass__sub {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+/* ==========================================================================
+   KINETIC MINT RIBBON
+   ========================================================================== */
+.mint-ribbon {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-white);
+  overflow: hidden;
+  padding: 0.95rem 0;
+}
+
+.mint-ribbon__track {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  width: max-content;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--ink-2);
+  animation: ribbonMove 34s linear infinite;
+}
+
+.mint-ribbon:hover .mint-ribbon__track {
+  animation-play-state: paused;
+}
+
+.mint-ribbon__track i {
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--mint-dark);
+}
+
+@keyframes ribbonMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   SECTIONS & 3D TILT BENTO
+   ========================================================================== */
+.section {
+  padding: clamp(4rem, 7vw, 6rem) 0;
+}
+
+.section--ice {
+  background: #f3ede0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 2.2rem;
+  color: var(--mint-deep);
+}
+
+.sec-line {
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+
+.sec-title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.95rem, 3.5vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+.sec-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--mint-dark);
+}
+
+.sec-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.3rem;
+}
+
+.sec-intro .sec-title {
+  margin-bottom: 0;
+}
+
+.lead-copy {
+  margin: 0 0 1rem;
+  font-size: 1.12rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.muted-copy {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+
+/* Overview Bento */
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.bento-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.65rem;
+  box-shadow: var(--shadow-ice);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+.bento-card::before,
+.skill-card::before,
+.credential-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(14, 14, 14, 0.045),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.bento-card:hover::before,
+.skill-card:hover::before,
+.credential-card:hover::before {
+  opacity: 1;
+}
+
+.bento-card:hover {
+  border-color: var(--border-mint);
+  box-shadow: var(--shadow-lift);
+}
+
+.bento-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+  color: var(--ink-3);
+}
+
+.mint-chip {
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  background: var(--bg-mint-pill);
+  color: var(--mint-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bento-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+
+.bento-card p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+}
+
+.stat-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.stat-trio__num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--mint-dark);
+}
+
+.stat-trio__lbl {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.lens-pills {
+  display: inline-flex;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--bg-ice);
+  border: 1px solid var(--border);
+  gap: 0.15rem;
+}
+
+.lens-pill {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: all 0.22s ease;
+}
+
+.lens-pill.is-active {
+  background: var(--bg-white);
+  color: var(--mint-deep);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.lens-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.lens-content h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.lens-chart {
+  background: var(--bg-ice);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.55rem;
+}
+
+.lens-line,
+.lens-area {
+  transition: d 0.55s var(--ease-spring);
+}
+
+.lens-node {
+  fill: #faf6ee;
+  stroke: #0e0e0e;
+  stroke-width: 2;
+  transition: cx 0.55s var(--ease-spring), cy 0.55s var(--ease-spring);
+}
+
+/* Manifesto Contrast Band */
+.manifesto-band {
+  background: #0e0e0e;
+  color: #faf6ee;
+  padding: clamp(3.6rem, 6.5vw, 5.5rem) 0;
+  border-top: 1px solid rgba(250, 246, 238, 0.1);
+  border-bottom: 1px solid rgba(250, 246, 238, 0.1);
+}
+
+.manifesto-inner {
+  max-width: 960px;
+}
+
+.manifesto-quote {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.028em;
+}
+
+.manifesto-quote em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #eae1d0;
+}
+
+.manifesto-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: rgba(250, 246, 238, 0.65);
+}
+
+.manifesto-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #eae1d0;
+}
+
+/* Animated Yatri Route Path */
+.yatri-route {
+  animation: routeFlow 9s linear infinite;
+}
+
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+/* Projects */
+.projects-grid {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 2.2rem;
+  align-items: center;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: clamp(1.7rem, 3.4vw, 2.6rem);
+  box-shadow: var(--shadow-ice);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.project-card--featured {
+  background: #0e0e0e;
+  color: #faf6ee;
+  border-color: rgba(250, 246, 238, 0.14);
+  box-shadow: 0 28px 64px rgba(14, 14, 14, 0.22);
+}
+
+.project-card--featured .project-card__tagline,
+.project-card--featured .project-card__summary {
+  color: rgba(250, 246, 238, 0.74);
+}
+
+.project-card--featured .project-badge {
+  background: #faf6ee;
+  color: #0e0e0e;
+}
+
+.project-card--featured .tech-tag {
+  background: rgba(250, 246, 238, 0.08);
+  border-color: rgba(250, 246, 238, 0.16);
+  color: #faf6ee;
+}
+
+.project-card--featured .btn-ice {
+  background: #faf6ee;
+  color: #0e0e0e;
+  border-color: #faf6ee;
+}
+
+.project-card--featured .btn-ice:hover {
+  background: #eae1d0;
+  color: #0e0e0e;
+}
+
+.project-card--featured .project-visual {
+  background: #171717;
+  border-color: rgba(250, 246, 238, 0.12);
+}
+
+.project-card:hover {
+  border-color: var(--border-mint);
+  box-shadow: var(--shadow-lift);
+}
+
+.project-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.project-badge {
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  background: var(--bg-mint-pill);
+  color: var(--mint-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.project-card__title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  letter-spacing: -0.025em;
+}
+
+.project-card__tagline {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--ink-2);
+}
+
+.project-card__summary {
+  margin: 0 0 1.2rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.3rem;
+}
+
+.tech-tag {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: var(--bg-ice);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.project-visual {
+  border-radius: 18px;
+  background: var(--bg-ice);
+  border: 1px solid var(--border);
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Skills & Sliding Filter */
+.skills-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.2rem;
+}
+
+.filter-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem;
+  border-radius: 999px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-ice);
+}
+
+.filter-bar__thumb {
+  position: absolute;
+  top: 0.26rem;
+  left: 0.26rem;
+  height: calc(100% - 0.52rem);
+  border-radius: 999px;
+  background: var(--bg-mint-pill);
+  transition: transform 0.36s var(--ease-spring), width 0.36s var(--ease-spring);
+  z-index: 0;
+}
+
+.filter-btn {
+  position: relative;
+  z-index: 1;
+  padding: 0.44rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.filter-btn.is-active {
+  color: var(--mint-deep);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.6rem;
+  box-shadow: var(--shadow-ice);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+  border-color: var(--border-mint);
+  box-shadow: var(--shadow-lift);
+}
+
+.skill-card.is-hidden {
+  display: none;
+}
+
+.skill-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.skill-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 36px;
+  padding: 0 0.65rem;
+  border-radius: 10px;
+  background: var(--bg-mint-soft);
+  color: var(--mint-deep);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.skill-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.skill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.skill-dot.is-filled {
+  background: var(--mint-dark);
+}
+
+.skill-card__name {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.24rem;
+}
+
+.skill-card__cat {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--ink-3);
+}
+
+.skill-card__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+/* Credentials */
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.credential-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.65rem;
+  box-shadow: var(--shadow-ice);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.credential-card:hover {
+  border-color: var(--border-mint);
+  box-shadow: var(--shadow-lift);
+}
+
+.credential-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.credential-status {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-mint-soft);
+  color: var(--mint-deep);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.credential-card h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.credential-card__issuer {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mint-dark);
+}
+
+.credential-card__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+.cert-thumb-wrap {
+  margin-top: 0.4rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-ice);
+  aspect-ratio: 16 / 11;
+  cursor: pointer;
+}
+
+.cert-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-spring);
+}
+
+.credential-card:hover .cert-thumb {
+  transform: scale(1.03);
+}
+
+/* Contact */
+.contact-bento {
+  position: relative;
+  overflow: hidden;
+  background: #0e0e0e;
+  color: #faf6ee;
+  border: 1px solid rgba(250, 246, 238, 0.12);
+  border-radius: 30px;
+  padding: clamp(2rem, 4.5vw, 3.6rem);
+  box-shadow: 0 30px 70px rgba(14, 14, 14, 0.22);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.contact-bento .muted-copy {
+  color: rgba(250, 246, 238, 0.72);
+}
+
+.contact-bento .contact-title em {
+  color: #eae1d0;
+}
+
+.contact-bento .email-link {
+  color: #faf6ee;
+  border-bottom-color: #eae1d0;
+}
+
+.contact-bento .copy-btn {
+  background: rgba(250, 246, 238, 0.1);
+  border-color: rgba(250, 246, 238, 0.24);
+  color: #faf6ee;
+}
+
+.contact-bento .copy-btn:hover {
+  background: #faf6ee;
+  color: #0e0e0e;
+}
+
+.contact-bento .social-card {
+  background: #171717;
+  border-color: rgba(250, 246, 238, 0.12);
+  color: #faf6ee;
+}
+
+.contact-bento .social-card:hover {
+  background: #1f1f1f;
+  border-color: #eae1d0;
+}
+
+.contact-bento .social-card span.mono {
+  color: #eae1d0;
+}
+
+.contact-bento .social-card span:last-child {
+  color: rgba(250, 246, 238, 0.7);
+}
+
+.contact-title {
+  margin: 0.7rem 0 0.9rem;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.contact-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--mint-dark);
+}
+
+.email-row {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.email-link {
+  font-weight: 700;
+  font-size: 1.04rem;
+  border-bottom: 2px solid var(--mint);
+  padding-bottom: 2px;
+}
+
+.copy-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-ice);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+
+.copy-btn:hover {
+  background: var(--bg-mint-pill);
+  border-color: var(--border-mint);
+  color: var(--mint-deep);
+}
+
+.social-stack {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.social-card {
+  display: block;
+  padding: 1.1rem 1.25rem;
+  border-radius: 18px;
+  background: var(--bg-ice);
+  border: 1px solid var(--border);
+  transition: all 0.28s var(--ease-spring);
+}
+
+.social-card:hover {
+  background: var(--bg-mint-soft);
+  border-color: var(--border-mint);
+}
+
+.social-card span.mono {
+  display: block;
+  color: var(--mint-deep);
+  margin-bottom: 0.2rem;
+}
+
+.social-card strong {
+  display: block;
+  font-size: 1.02rem;
+}
+
+.social-card span:last-child {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.6rem 0 2.2rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+.back-top {
+  font-weight: 600;
+  color: var(--mint-deep);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-panel {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--bg-white);
+  border-radius: 22px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.2);
+}
+
+.modal-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-panel__head h3 {
+  margin: 0.2rem 0 0;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+.modal-panel__body {
+  padding-top: 1.1rem;
+}
+
+/* Digital Certificate Replica Inside Modal */
+.digital-cert {
+  position: relative;
+  background: #faf6ee;
+  color: #0e0e0e;
+  border: 2px solid #0e0e0e;
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem);
+  text-align: center;
+  box-shadow: inset 0 0 0 6px #faf6ee, inset 0 0 0 7px rgba(14, 14, 14, 0.2);
+}
+
+.digital-cert__issuer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #524e46;
+  margin-bottom: 0.65rem;
+}
+
+.digital-cert__heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  font-weight: 500;
+  margin: 0 0 0.4rem;
+}
+
+.digital-cert__type {
+  display: inline-block;
+  padding: 0.22rem 0.85rem;
+  border-radius: 999px;
+  background: #0e0e0e;
+  color: #faf6ee;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.3rem;
+}
+
+.digital-cert__recipient {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.85rem, 3.8vw, 2.6rem);
+  margin: 0.2rem 0 0.75rem;
+  border-bottom: 1.5px solid rgba(14, 14, 14, 0.22);
+  display: inline-block;
+  padding: 0 1.4rem 0.25rem;
+}
+
+.digital-cert__desc {
+  max-width: 54ch;
+  margin: 0.5rem auto 1.3rem;
+  font-size: 0.94rem;
+  color: #3f3d38;
+}
+
+.digital-cert__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.4rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #f2ece1;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  margin-bottom: 1.35rem;
+}
+
+.digital-cert__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(14, 14, 14, 0.14);
+  font-size: 0.78rem;
+  color: #524e46;
+  text-align: left;
+}
+
+/* Scroll Reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s var(--ease-spring), transform 0.75s var(--ease-spring);
+  transition-delay: var(--d, 0s);
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero__grid,
+  .overview-grid,
+  .project-card,
+  .contact-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__portrait {
+    justify-content: flex-start;
+  }
+
+  .portrait-stage {
+    max-width: 330px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .nav,
+  .nav-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .skills-grid,
+  .credentials-grid,
+  .lens-content {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-btn {
+    padding: 0.42rem 0.58rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal],
+  .mask-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Live 60fps Fluid Silk Canvas -->
+  <canvas id="mintCanvas" class="mint-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Interactive Studio Cursor -->
+  <div id="studioCursor" class="studio-cursor" aria-hidden="true">
+    <span class="studio-cursor__label" id="studioCursorLabel"></span>
+  </div>
+
+  <!-- Soft Cursor Light Glow -->
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Frosted Ice Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand magnetic" data-strength="0.2">
+        <span class="brand__pulse" aria-hidden="true"></span>
+        <span class="brand__name">Saima Shaikh</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview" class="nav__link magnetic" data-strength="0.16">Overview</a>
+        <a href="#work" class="nav__link magnetic" data-strength="0.16">Projects</a>
+        <a href="#skills" class="nav__link magnetic" data-strength="0.16">Skills</a>
+        <a href="#credentials" class="nav__link magnetic" data-strength="0.16">Credentials</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="nav-cta magnetic" data-strength="0.22">
+          <span>Let’s Connect</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="mobile-drawer__inner">
+        <a href="#overview" class="mobile-drawer__link">Overview</a>
+        <a href="#work" class="mobile-drawer__link">Projects</a>
+        <a href="#skills" class="mobile-drawer__link">Skills</a>
+        <a href="#credentials" class="mobile-drawer__link">Credentials</a>
+        <a href="#contact" class="mobile-drawer__link mobile-drawer__cta">Let’s Connect ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: Bold Kinetic Typography + Frameless Transparent Cutout Portrait -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="status-pill" data-reveal="fade">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span class="mono">B.TECH AI &amp; DATA SCIENCE · 2025 – 2029</span>
+          </div>
+
+          <h1 class="hero__title" aria-label="Saima Shaikh, building with logic and design.">
+            <span class="mask-line">
+              <span class="mask-inner" style="--d: 0.05s">Saima Shaikh</span>
+            </span>
+            <span class="mask-line">
+              <span class="mask-inner" style="--d: 0.14s">
+                building smart
+                <span class="word-rotator" id="wordRotator" aria-live="polite">
+                  <em class="word-rotator__item is-active">solutions.</em>
+                  <em class="word-rotator__item">interfaces.</em>
+                  <em class="word-rotator__item">systems.</em>
+                  <em class="word-rotator__item">web AI.</em>
+                </span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero__lead" data-reveal="up" style="--d: 0.24s">
+            2nd-year B.Tech AI &amp; Data Science undergraduate at
+            <strong>MET Bhujbal Knowledge City, Nashik</strong> (2025–2029) — focused on
+            <button type="button" class="mint-trigger is-active" data-mode="dsa">DSA</button>,
+            <button type="button" class="mint-trigger" data-mode="web">Web Development</button>,
+            and
+            <button type="button" class="mint-trigger" data-mode="ai">Artificial Intelligence</button>.
+          </p>
+
+          <div class="hero__insight-box" data-reveal="up" style="--d: 0.3s">
+            <span class="hero__insight-badge mono" id="insightBadge">DSA &amp; CORE LOGIC</span>
+            <span class="hero__insight-text" id="insightText">
+              Clear foundational Data Structures concepts in C &amp; C++, paired with a 100.00% IIT Bombay Spoken Tutorial score.
+            </span>
+          </div>
+
+          <div class="hero__actions" data-reveal="up" style="--d: 0.36s">
+            <a href="#work" class="btn-mint magnetic" data-strength="0.2">
+              <span>Explore Projects</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://github.com/saimashaikh-42" target="_blank" rel="noopener noreferrer" class="btn-ice magnetic" data-strength="0.18">
+              GitHub ↗
+            </a>
+            <a href="https://www.linkedin.com/in/saima-shaikh-89185a41b/" target="_blank" rel="noopener noreferrer" class="btn-ice magnetic" data-strength="0.18">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Frameless Cutout Portrait (Transparent PNG over Soft Mint & Ice Aura) -->
+        <div class="hero__portrait" data-reveal="fade" style="--d: 0.16s">
+          <div class="portrait-stage">
+            <div class="portrait-aura" aria-hidden="true"></div>
+            <div class="portrait-cutout" id="portraitParallax">
+              <img
+                src="assets/saima-portrait.png"
+                alt="Saima Shaikh"
+                class="portrait-img"
+              />
+            </div>
+            <!-- Floating Frosted Glass Pill (Tucked at bottom, zero face overlap) -->
+            <div class="floating-glass tilt-card" data-reveal="up" style="--d: 0.38s">
+              <span class="floating-glass__dot" aria-hidden="true"></span>
+              <div>
+                <strong class="floating-glass__title">DSA · Web Dev · AI</strong>
+                <span class="floating-glass__sub">Nashik · 2025 – 2029</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC RIBBON -->
+    <div class="mint-ribbon" aria-hidden="true">
+      <div class="mint-ribbon__track">
+        <span>Data Structures (DSA)</span><i>✦</i>
+        <span>Web Development</span><i>✦</i>
+        <span>Artificial Intelligence</span><i>✦</i>
+        <span>Python</span><i>✦</i>
+        <span>C &amp; C++</span><i>✦</i>
+        <span>MET BKC Nashik · 2025–2029</span><i>✦</i>
+        <span>Data Structures (DSA)</span><i>✦</i>
+        <span>Web Development</span><i>✦</i>
+        <span>Artificial Intelligence</span><i>✦</i>
+        <span>Python</span><i>✦</i>
+        <span>C &amp; C++</span><i>✦</i>
+        <span>MET BKC Nashik · 2025–2029</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- OVERVIEW: INTERACTIVE 3D BENTO & FOCUS VISUALIZER -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="overview-grid">
+          <div class="overview-copy" data-reveal="up">
+            <h2 class="sec-title">
+              Building clean foundations across <em>code, web &amp; AI.</em>
+            </h2>
+            <p class="lead-copy">
+              Admitted in <strong>2025</strong> to <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong> at
+              <strong>MET Bhujbal Knowledge City, Nashik</strong> (graduating <strong>2029</strong>), I’m focused on strengthening core engineering fundamentals.
+            </p>
+            <p class="muted-copy">
+              My core interests span <strong>Data Structures (DSA)</strong> — where my foundational concepts are clear — alongside <strong>Web Development</strong> and practical <strong>AI</strong> applications like <em>Yatri Mitra AI</em>.
+            </p>
+          </div>
+
+          <!-- 3D Tilt Bento Grid -->
+          <div class="bento-grid" data-reveal="up" style="--d: 0.12s">
+            <div class="bento-card tilt-card">
+              <div class="bento-card__head">
+                <span class="mono">ACADEMIC TRACK</span>
+                <span class="mint-chip">2025 — 2029</span>
+              </div>
+              <h3>B.Tech AI &amp; Data Science</h3>
+              <p>MET Bhujbal Knowledge City, Nashik · Admitted 2025 · Class of 2029</p>
+              <div class="stat-trio">
+                <div>
+                  <span class="stat-trio__num">2nd</span>
+                  <span class="stat-trio__lbl">Year</span>
+                </div>
+                <div>
+                  <span class="stat-trio__num">6</span>
+                  <span class="stat-trio__lbl">Core Tools</span>
+                </div>
+                <div>
+                  <span class="stat-trio__num">4</span>
+                  <span class="stat-trio__lbl">Credentials</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-card tilt-card bento-card--lens">
+              <div class="bento-card__head">
+                <span class="mono">FOCUS EXPLORER</span>
+                <div class="lens-pills" role="tablist" aria-label="Focus mode">
+                  <button type="button" class="lens-pill is-active" data-lens="dsa">DSA</button>
+                  <button type="button" class="lens-pill" data-lens="web">Web Dev</button>
+                  <button type="button" class="lens-pill" data-lens="ai">AI</button>
+                </div>
+              </div>
+              <div class="lens-content">
+                <div>
+                  <h4 id="lensTitle">Clear DSA Foundations</h4>
+                  <p id="lensDesc">
+                    Solid grasp of core Data Structures concepts in C and C++, backed by a 100.00% IIT Bombay Advanced C++ score.
+                  </p>
+                </div>
+                <svg viewBox="0 0 190 88" class="lens-chart" id="lensSvg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0e0e0e" stop-opacity="0.22"/>
+                      <stop offset="100%" stop-color="#0e0e0e" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="lens-area" id="lensArea" d="M12,60 C46,56 64,24 96,34 C128,44 146,14 178,18 L178,78 L12,78 Z" fill="url(#areaGrad)"/>
+                  <path class="lens-line" id="lensLine" d="M12,60 C46,56 64,24 96,34 C128,44 146,14 178,18" fill="none" stroke="#0e0e0e" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle class="lens-node" cx="12" cy="60" r="3.8"/>
+                  <circle class="lens-node" cx="96" cy="34" r="3.8"/>
+                  <circle class="lens-node" cx="178" cy="18" r="4.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL MANIFESTO BAND (Obsidian Black & Cream Contrast) -->
+    <section class="manifesto-band" aria-label="Engineering philosophy">
+      <div class="container manifesto-inner" data-reveal="up">
+        <p class="manifesto-quote">
+          “Strong fundamentals in <em>DSA</em>, thoughtful <em>web interfaces</em>, and purposeful <em>AI</em> turn ideas into real products.”
+        </p>
+        <div class="manifesto-meta">
+          <span class="mono">SAIMA SHAIKH</span>
+          <span class="manifesto-dot" aria-hidden="true"></span>
+          <span class="mono">DSA · WEB DEVELOPMENT · AI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="section section--ice" id="work">
+      <div class="container">
+        <div class="sec-intro" data-reveal="up">
+          <h2 class="sec-title">Featured <em>project.</em></h2>
+          <p class="muted-copy">Combining AI logic and clean web interfaces into practical real-world solutions.</p>
+        </div>
+
+        <div class="projects-grid" id="projectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL TOOLKIT -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="skills-head" data-reveal="up">
+          <div>
+            <h2 class="sec-title">Languages &amp; <em>core stack.</em></h2>
+            <p class="muted-copy">Foundational programming paired with interactive web craft.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter skills" id="skillFilterBar">
+            <div class="filter-bar__thumb" id="filterThumb" aria-hidden="true"></div>
+            <button type="button" class="filter-btn is-active" data-filter="all">All (6)</button>
+            <button type="button" class="filter-btn" data-filter="dsa">DSA &amp; Core</button>
+            <button type="button" class="filter-btn" data-filter="web">Web Dev</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Python</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+    <section class="section section--ice" id="credentials">
+      <div class="container">
+        <div class="sec-intro" data-reveal="up">
+          <h2 class="sec-title">Credentials &amp; <em>achievements.</em></h2>
+          <p class="muted-copy">Verified technical certifications, entrepreneurship challenges, and collegiate competitions — click <strong>View Certificate</strong> on any card to open the original certificate.</p>
+        </div>
+
+        <div class="credentials-grid" id="credentialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-bento tilt-card" data-reveal="up">
+          <div>
+            <h2 class="contact-title">
+              Let’s build something <em>clear &amp; impactful</em> together.
+            </h2>
+            <p class="muted-copy">
+              Open to internships, DSA &amp; Web Development projects, and AI collaborations.
+            </p>
+            <div class="email-row">
+              <a href="mailto:shaikhsaima4422@gmail.com" class="email-link">shaikhsaima4422@gmail.com</a>
+              <button type="button" class="copy-btn magnetic" id="copyEmailBtn" data-email="shaikhsaima4422@gmail.com" data-strength="0.2">
+                <span id="copyEmailLabel">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="social-stack">
+            <a href="https://github.com/saimashaikh-42" target="_blank" rel="noopener noreferrer" class="social-card magnetic" data-strength="0.12">
+              <span class="mono">GITHUB</span>
+              <strong>@saimashaikh-42</strong>
+              <span>Code repositories &amp; builds ↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/saima-shaikh-89185a41b/" target="_blank" rel="noopener noreferrer" class="social-card magnetic" data-strength="0.12">
+              <span class="mono">LINKEDIN</span>
+              <strong>Saima Shaikh</strong>
+              <span>Academic &amp; professional profile ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Saima Shaikh · B.Tech AI &amp; Data Science · MET BKC, Nashik</span>
+      <a href="#top" class="back-top magnetic" data-strength="0.2">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="certModal" hidden role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-panel">
+      <div class="modal-panel__head">
+        <div>
+          <span class="mono" id="certModalType">CREDENTIAL</span>
+          <h3 id="certModalTitle">Document Preview</h3>
+        </div>
+        <button type="button" class="modal-close" id="certModalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-panel__body" id="certModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+/**
+ * Saima Shaikh — Portfolio Content Configuration
+ * Focus: DSA · Web Development · AI (B.Tech AI & Data Science, 2025–2029)
+ */
+
+window.PORTFOLIO_DATA = {
+  profile: {
+    name: "Saima Shaikh",
+    shortRole: "B.Tech AI & Data Science · 2025 – 2029",
+    primaryFocus: "DSA · Web Development · AI",
+    college: "MET Bhujbal Knowledge City, Nashik",
+    location: "Nashik, Maharashtra, India",
+    admissionYear: "2025",
+    graduationYear: "2029",
+    currentYear: "2nd Year Undergraduate",
+    email: "shaikhsaima4422@gmail.com",
+    github: "https://github.com/saimashaikh-42",
+    linkedin: "https://www.linkedin.com/in/saima-shaikh-89185a41b/",
+    photo: "assets/saima-portrait.png"
+  },
+
+  projects: [
+    {
+      id: "yatri-mitra-ai",
+      number: "01",
+      status: "published",
+      category: "AI & Web Development",
+      title: "Yatri Mitra AI",
+      tagline: "Intelligent travel companion built with AI & responsive web interfaces.",
+      summary:
+        "An AI-assisted travel companion designed to deliver clear, accessible route and journey guidance through a responsive web interface powered by Python and modern front-end technologies.",
+      tags: ["Python", "HTML", "CSS", "JavaScript", "Web AI"],
+      highlightLabel: "Flagship Project",
+      githubUrl: "https://github.com/saimashaikh-42",
+      visualType: "yatri"
+    }
+  ],
+
+  skills: [
+    {
+      name: "C++",
+      category: "dsa",
+      categoryLabel: "DSA & Core CS",
+      code: "C++",
+      dots: 5,
+      summary:
+        "Certified in Advanced C++ (100.00% score via IIT Bombay Spoken Tutorial) with clear foundational Data Structures concepts and structured problem solving."
+    },
+    {
+      name: "C",
+      category: "dsa",
+      categoryLabel: "DSA & Core CS",
+      code: "C",
+      dots: 4,
+      summary:
+        "Strong grounding in memory concepts, arrays, pointers, structured logic, and core Data Structures fundamentals."
+    },
+    {
+      name: "Python",
+      category: "ai",
+      categoryLabel: "AI & Scripting",
+      code: "PY",
+      dots: 5,
+      summary:
+        "Primary language for AI experimentation, clean algorithmic logic, data handling, and backend workflows."
+    },
+    {
+      name: "HTML",
+      category: "web",
+      categoryLabel: "Web Development",
+      code: "HTML5",
+      dots: 5,
+      summary:
+        "Semantic document architecture, accessible content hierarchy, and clean structure for modern web applications."
+    },
+    {
+      name: "CSS",
+      category: "web",
+      categoryLabel: "Web Development",
+      code: "CSS3",
+      dots: 5,
+      summary:
+        "Responsive layout systems (Grid & Flexbox), refined typography pairing, and smooth motion choreography."
+    },
+    {
+      name: "JavaScript",
+      category: "web",
+      categoryLabel: "Web Development",
+      code: "JS",
+      dots: 4,
+      summary:
+        "Interactive DOM logic, dynamic UI behavior, and connecting AI-powered web experiences in the browser."
+    }
+  ],
+
+  certifications: [
+    {
+      id: "iitb-advanced-cpp",
+      type: "Certification",
+      badge: "100.00% Score",
+      title: "Advanced Cpp Training",
+      issuer: "Spoken Tutorial, IIT Bombay · EduPyramids (SWAYAM Plus)",
+      date: "16 October 2026",
+      credentialId: "49010836KA",
+      credits: "1 Credit · Score: 100.00%",
+      location: "Organized at MET Bhujbal Knowledge City",
+      signatory: "Prof. Kannan M Moudgalya (Director, EduPyramids, SINE, IIT Bombay)",
+      file: "assets/certificates/cert-1-iitb-cpp.jpg",
+      description:
+        "Successfully completed the remote IIT Bombay Spoken Tutorial examination in Advanced C++ with a 100.00% score through SWAYAM Plus."
+    },
+    {
+      id: "eureka-2026",
+      type: "Participation",
+      badge: "E-Cell IIT Bombay",
+      title: "EUREKA! 2026 — Road to Enterprise",
+      issuer: "E-Cell IIT Bombay & MET E-Cell (Bhujbal Knowledge City)",
+      date: "2026",
+      credentialId: "NEC 2026",
+      credits: "National Entrepreneurship Challenge 2026",
+      location: "MET Bhujbal Knowledge City, Nashik",
+      signatory: "Dr. R. S. Narkhede · Dr. Umesh Pathak · Prof. Nayan Sanap",
+      file: "assets/certificates/cert-2-eureka.jpg",
+      description:
+        "Recognized for participating in EUREKA! 2026 — Road to Enterprise under E-Cell IIT Bombay's National Entrepreneurship Challenge."
+    },
+    {
+      id: "siom-startup-pitch",
+      type: "Appreciation",
+      badge: "Team Vision x",
+      title: "Start-up Pitch Competition",
+      issuer: "Symbiosis Institute of Operations Management (SIOM), Nashik · IIC",
+      date: "21 August 2026",
+      credentialId: "IIC (SIOM)",
+      credits: "Team: Vision x — Saima Shaikh",
+      location: "Symbiosis Institute of Operations Management, Nashik",
+      signatory: "Dr. Rahul Wadghane (President) · Dr. Seema Ghangale (Vice-President)",
+      file: "assets/certificates/cert-3-siom.jpg",
+      description:
+        "Awarded Certificate of Appreciation under the Institution's Innovation Council (Ministry of Education Initiative) for pitching as Vision x."
+    },
+    {
+      id: "equinox-ignite-26",
+      type: "Achievement",
+      badge: "IGNITE · EQUINOX'26",
+      title: "EQUINOX'26 — IGNITE",
+      issuer: "Debuggers' Club, Dept. of Computer Engineering · K.K.W.I.E.E.R., Nashik",
+      date: "2026",
+      credentialId: "EQUINOX'26",
+      credits: "Technical Event Achievement",
+      location: "K. K. Wagh Institute of Engineering Education & Research, Nashik",
+      signatory: "Prof. C. R. Patil / S. T. Patil · Prof. Dr. S. M. Kamalapur · Dr. K. N. Nandurkar",
+      file: "assets/certificates/cert-4-equinox.jpg",
+      description:
+        "Awarded Certificate of Achievement for participating in IGNITE at EQUINOX'26, hosted by the Department of Computer Engineering."
+    }
+  ]
+};
+
+  </script>
+  <script>
+/* ==========================================================================
+   Saima Shaikh — Mint & Ice Fluid Canvas, 3D Tilt Bento & Magnetic Motion
+   ========================================================================== */
+
+(function () {
+  const data = window.PORTFOLIO_DATA;
+  if (!data) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+
+  /* ------------------------------------------------------------------------
+     1. Live 60fps Mint & Ice Fluid Contour Canvas + Cursor Glow
+     ------------------------------------------------------------------------ */
+  const canvas = document.getElementById("mintCanvas");
+  const cursorGlow = document.getElementById("cursorGlow");
+  const studioCursor = document.getElementById("studioCursor");
+  const studioCursorLabel = document.getElementById("studioCursorLabel");
+  const pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35, active: false };
+  const smooth = { x: pointer.x, y: pointer.y };
+
+  if (hasFinePointer && !prefersReducedMotion) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        document.body.classList.add("has-pointer");
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("pointerover", (e) => {
+      const card = e.target.closest(".project-card--featured");
+      const link = e.target.closest("a, button, .skill-card, .bento-card");
+      if (card) {
+        document.body.classList.add("cursor-labeled");
+        document.body.classList.remove("cursor-active");
+        if (studioCursorLabel) studioCursorLabel.textContent = "VIEW";
+      } else if (link) {
+        document.body.classList.add("cursor-active");
+        document.body.classList.remove("cursor-labeled");
+      } else {
+        document.body.classList.remove("cursor-active", "cursor-labeled");
+      }
+    });
+  }
+
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let t = 0;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    function render() {
+      t += 0.006;
+      smooth.x += (pointer.x - smooth.x) * 0.12;
+      smooth.y += (pointer.y - smooth.y) * 0.12;
+
+      if (cursorGlow && pointer.active) {
+        cursorGlow.style.transform = `translate3d(${smooth.x - 220}px, ${smooth.y - 220}px, 0)`;
+      }
+      if (studioCursor && pointer.active) {
+        studioCursor.style.transform = `translate3d(${smooth.x}px, ${smooth.y}px, 0) translate(-50%, -50%)`;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Smooth Mint & Sky silk contour waves reacting to cursor
+      const waves = 8;
+      for (let i = 0; i < waves; i++) {
+        const baseY = height * (0.16 + (i / (waves - 1)) * 0.72);
+        ctx.beginPath();
+
+        for (let x = 0; x <= width; x += 22) {
+          const drift =
+            Math.sin(x * 0.0034 + t + i * 0.6) * 24 +
+            Math.cos(x * 0.0018 - t * 0.75 + i) * 14;
+
+          let ripple = 0;
+          if (pointer.active) {
+            const dx = x - smooth.x;
+            const dy = baseY - smooth.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 250) {
+              const force = Math.pow(1 - dist / 250, 2);
+              ripple = (dy >= 0 ? 1 : -1) * force * 30;
+            }
+          }
+
+          const y = baseY + drift + ripple;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.strokeStyle =
+          i % 3 === 0
+            ? "rgba(14, 14, 14, 0.085)"
+            : i % 3 === 1
+            ? "rgba(82, 78, 70, 0.06)"
+            : "rgba(14, 14, 14, 0.035)";
+        ctx.lineWidth = i % 3 === 0 ? 1.25 : 0.9;
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Magnetic Buttons, Portrait Parallax & 3D Tilt Bento Cards
+     ------------------------------------------------------------------------ */
+  if (hasFinePointer && !prefersReducedMotion) {
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      const strength = Number(el.getAttribute("data-strength") || 0.2);
+      el.addEventListener("pointermove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const rx = e.clientX - (rect.left + rect.width / 2);
+        const ry = e.clientY - (rect.top + rect.height / 2);
+        el.style.transform = `translate3d(${rx * strength}px, ${ry * strength}px, 0)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "translate3d(0, 0, 0)";
+      });
+    });
+
+    const portrait = document.getElementById("portraitParallax");
+    if (portrait) {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          const nx = (e.clientX / window.innerWidth - 0.5) * 12;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 12;
+          portrait.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
+        },
+        { passive: true }
+      );
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".tilt-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      const relY = e.clientY - rect.top;
+      card.style.setProperty("--mx", `${relX}px`);
+      card.style.setProperty("--my", `${relY}px`);
+      const px = relX / rect.width - 0.5;
+      const py = relY / rect.height - 0.5;
+      card.style.transform = `perspective(950px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-3px)`;
+    });
+
+    document.addEventListener(
+      "pointerleave",
+      (e) => {
+        if (e.target.classList && e.target.classList.contains("tilt-card")) {
+          e.target.style.transform = "";
+        }
+      },
+      true
+    );
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Scroll Progress & Header
+     ------------------------------------------------------------------------ */
+  const progressBar = document.getElementById("scrollProgressBar");
+  const siteHeader = document.getElementById("siteHeader");
+
+  function onScroll() {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+    if (progressBar) progressBar.style.width = pct.toFixed(2) + "%";
+    if (siteHeader) siteHeader.classList.toggle("is-scrolled", scrollTop > 10);
+
+    // Scroll-spy active nav highlight
+    const sections = ["overview", "work", "skills", "credentials"];
+    let current = "";
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && scrollTop >= el.offsetTop - 160) current = id;
+    });
+    document.querySelectorAll(".nav__link").forEach((link) => {
+      const href = link.getAttribute("href");
+      link.classList.toggle("is-active", href === `#${current}`);
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ------------------------------------------------------------------------
+     4. Mobile Drawer
+     ------------------------------------------------------------------------ */
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener("click", () => {
+      const open = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!open));
+      mobileDrawer.hidden = open;
+    });
+    mobileDrawer.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        mobileDrawer.hidden = true;
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Kinetic Word Rotator
+     ------------------------------------------------------------------------ */
+  const rotator = document.getElementById("wordRotator");
+  if (rotator && !prefersReducedMotion) {
+    const words = Array.from(rotator.querySelectorAll(".word-rotator__item"));
+    let i = 0;
+    setInterval(() => {
+      const prev = words[i];
+      i = (i + 1) % words.length;
+      const next = words[i];
+
+      prev.classList.remove("is-active");
+      prev.classList.add("is-leaving");
+      next.classList.remove("is-leaving");
+      next.classList.add("is-active");
+
+      setTimeout(() => prev.classList.remove("is-leaving"), 520);
+    }, 2600);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Hero Inline Triggers
+     ------------------------------------------------------------------------ */
+  const insightBadge = document.getElementById("insightBadge");
+  const insightText = document.getElementById("insightText");
+  const modes = {
+    dsa: {
+      badge: "DSA & CORE LOGIC",
+      text: "Clear foundational Data Structures concepts in C & C++, paired with a 100.00% IIT Bombay Spoken Tutorial score."
+    },
+    web: {
+      badge: "WEB DEVELOPMENT",
+      text: "Crafting clean, responsive browser interfaces with semantic HTML, modern CSS motion, and JavaScript."
+    },
+    ai: {
+      badge: "ARTIFICIAL INTELLIGENCE",
+      text: "Applying Python and AI workflows to practical ideas — starting with my flagship build, Yatri Mitra AI."
+    }
+  };
+
+  document.querySelectorAll("[data-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-mode");
+      const cfg = modes[key];
+      document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (cfg && insightBadge && insightText) {
+        insightBadge.textContent = cfg.badge;
+        insightText.textContent = cfg.text;
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     7. Overview Analytical Lens
+     ------------------------------------------------------------------------ */
+  const lensData = {
+    dsa: {
+      title: "Clear DSA Foundations",
+      desc: "Solid grasp of core Data Structures concepts in C and C++, backed by a 100.00% IIT Bombay Advanced C++ score.",
+      line: "M12,60 C46,56 64,24 96,34 C128,44 146,14 178,18",
+      area: "M12,60 C46,56 64,24 96,34 C128,44 146,14 178,18 L178,78 L12,78 Z",
+      nodes: [[12, 60], [96, 34], [178, 18]]
+    },
+    web: {
+      title: "Responsive Web Development",
+      desc: "Crafting modern, interactive interfaces with HTML, CSS & JavaScript so web experiences feel effortless.",
+      line: "M12,48 C46,20 64,58 96,26 C128,14 146,38 178,14",
+      area: "M12,48 C46,20 64,58 96,26 C128,14 146,38 178,14 L178,78 L12,78 Z",
+      nodes: [[12, 48], [96, 26], [178, 14]]
+    },
+    ai: {
+      title: "Applied AI Exploration",
+      desc: "Combining Python scripting with AI concepts to build helpful tools such as Yatri Mitra AI.",
+      line: "M12,56 C46,42 64,46 96,22 C128,26 146,18 178,24",
+      area: "M12,56 C46,42 64,46 96,22 C128,26 146,18 178,24 L178,78 L12,78 Z",
+      nodes: [[12, 56], [96, 22], [178, 24]]
+    }
+  };
+
+  const lensTitle = document.getElementById("lensTitle");
+  const lensDesc = document.getElementById("lensDesc");
+  const lensLine = document.getElementById("lensLine");
+  const lensArea = document.getElementById("lensArea");
+  const lensNodes = document.querySelectorAll("#lensSvg .lens-node");
+
+  document.querySelectorAll("[data-lens]").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const key = pill.getAttribute("data-lens");
+      const cfg = lensData[key];
+      if (!cfg) return;
+      document.querySelectorAll("[data-lens]").forEach((p) => p.classList.toggle("is-active", p === pill));
+      if (lensTitle) lensTitle.textContent = cfg.title;
+      if (lensDesc) lensDesc.textContent = cfg.desc;
+      if (lensLine) lensLine.setAttribute("d", cfg.line);
+      if (lensArea) lensArea.setAttribute("d", cfg.area);
+      lensNodes.forEach((n, i) => {
+        if (cfg.nodes[i]) {
+          n.setAttribute("cx", String(cfg.nodes[i][0]));
+          n.setAttribute("cy", String(cfg.nodes[i][1]));
+        }
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     8. Render Projects
+     ------------------------------------------------------------------------ */
+  function projectSvg() {
+    return `
+      <svg viewBox="0 0 320 190" width="100%" aria-label="Yatri Mitra AI flow diagram">
+        <rect x="12" y="12" width="296" height="166" rx="14" fill="#121212" stroke="rgba(250,246,238,0.14)"/>
+        <path class="yatri-route" d="M54 128 C104 62, 154 146, 212 70 S258 88, 272 52" fill="none" stroke="#faf6ee" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <circle cx="54" cy="128" r="9" fill="#0e0e0e" stroke="#faf6ee" stroke-width="2"/>
+        <circle cx="152" cy="106" r="9" fill="#2a2824" stroke="#eae1d0" stroke-width="2"/>
+        <circle cx="212" cy="70" r="9" fill="#0e0e0e" stroke="#faf6ee" stroke-width="2"/>
+        <circle cx="272" cy="52" r="9" fill="#faf6ee"/>
+        <rect x="34" y="26" width="116" height="24" rx="12" fill="rgba(250,246,238,0.12)"/>
+        <text x="92" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#faf6ee">YATRI MITRA AI</text>
+      </svg>
+    `;
+  }
+
+  const projectsContainer = document.getElementById("projectsContainer");
+  if (projectsContainer && Array.isArray(data.projects)) {
+    projectsContainer.innerHTML = data.projects
+      .map((proj) => {
+        const tags = (proj.tags || []).map((t) => `<span class="tech-tag">${t}</span>`).join("");
+        const action = `<a href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-ice">View on GitHub ↗</a>`;
+
+        return `
+          <article class="project-card project-card--featured tilt-card" data-reveal="up">
+            <div>
+              <div class="project-card__meta">
+                <span class="mono" style="opacity: 0.72;">${proj.category}</span>
+                <span class="project-badge">${proj.highlightLabel}</span>
+              </div>
+              <h3 class="project-card__title">${proj.title}</h3>
+              <p class="project-card__tagline">${proj.tagline}</p>
+              <p class="project-card__summary">${proj.summary}</p>
+              <div class="tag-row">${tags}</div>
+              <div>${action}</div>
+            </div>
+            <div class="project-visual">${projectSvg()}</div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Render Skills + Sliding Filter Pill
+     ------------------------------------------------------------------------ */
+  const skillsGrid = document.getElementById("skillsGrid");
+  if (skillsGrid && Array.isArray(data.skills)) {
+    skillsGrid.innerHTML = data.skills
+      .map((skill) => {
+        const dots = Array.from({ length: 5 }, (_, i) => {
+          return `<span class="skill-dot ${i < skill.dots ? "is-filled" : ""}"></span>`;
+        }).join("");
+
+        return `
+          <article class="skill-card tilt-card" data-category="${skill.category}" data-reveal="up">
+            <div class="skill-card__top">
+              <span class="skill-code">${skill.code}</span>
+              <div class="skill-dots" aria-label="Proficiency ${skill.dots} of 5">${dots}</div>
+            </div>
+            <h3 class="skill-card__name">${skill.name}</h3>
+            <span class="skill-card__cat mono">${skill.categoryLabel}</span>
+            <p class="skill-card__desc">${skill.summary}</p>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  const filterBar = document.getElementById("skillFilterBar");
+  const filterThumb = document.getElementById("filterThumb");
+  const filterBtns = filterBar ? Array.from(filterBar.querySelectorAll(".filter-btn")) : [];
+
+  function moveThumb(btn) {
+    if (!filterThumb || !btn || !filterBar) return;
+    const barRect = filterBar.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    filterThumb.style.width = `${btnRect.width}px`;
+    filterThumb.style.transform = `translateX(${Math.max(0, btnRect.left - barRect.left - 4)}px)`;
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+      filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      moveThumb(btn);
+
+      if (skillsGrid) {
+        skillsGrid.querySelectorAll(".skill-card").forEach((c) => {
+          const show = filter === "all" || c.getAttribute("data-category") === filter;
+          c.classList.toggle("is-hidden", !show);
+        });
+      }
+    });
+  });
+
+  const initialBtn = filterBar ? filterBar.querySelector(".filter-btn.is-active") : null;
+  if (initialBtn) {
+    requestAnimationFrame(() => moveThumb(initialBtn));
+    window.addEventListener("resize", () => {
+      const cur = filterBar.querySelector(".filter-btn.is-active");
+      if (cur) moveThumb(cur);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Render Original Certificates & Full-Resolution Lightbox Modal
+     ------------------------------------------------------------------------ */
+  const credentialsGrid = document.getElementById("credentialsGrid");
+  const certModal = document.getElementById("certModal");
+  const certModalType = document.getElementById("certModalType");
+  const certModalTitle = document.getElementById("certModalTitle");
+  const certModalBody = document.getElementById("certModalBody");
+  const certModalClose = document.getElementById("certModalClose");
+
+  if (credentialsGrid && Array.isArray(data.certifications)) {
+    credentialsGrid.innerHTML = data.certifications
+      .map((item, idx) => {
+        return `
+          <article class="credential-card tilt-card" data-reveal="up">
+            <div class="credential-card__head">
+              <span class="mono" style="color: var(--ink-3);">${item.type} · ${item.date}</span>
+              <span class="credential-status">${item.badge}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p class="credential-card__issuer">${item.issuer}</p>
+            <p class="credential-card__desc">${item.description}</p>
+            <div style="margin-top: auto; padding-top: 0.45rem;">
+              <button type="button" class="btn-ice" data-cert-idx="${idx}">View Certificate ↗</button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    credentialsGrid.querySelectorAll("[data-cert-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = data.certifications[Number(btn.getAttribute("data-cert-idx"))];
+        if (!item || !certModal) return;
+        certModalType.textContent = `${item.type} · ${item.date}`;
+        certModalTitle.textContent = item.title;
+        certModalBody.innerHTML = `
+          <img src="${item.file}" alt="${item.title} original certificate" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(14,14,14,0.1);" />
+          <p style="margin:0.85rem 0 0;font-size:0.9rem;color:#3f3d38;">
+            <strong>${item.issuer}</strong> — ${item.credits} (${item.credentialId})
+          </p>
+        `;
+        certModal.hidden = false;
+      });
+    });
+  }
+
+  if (certModalClose && certModal) {
+    certModalClose.addEventListener("click", () => (certModal.hidden = true));
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) certModal.hidden = true;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !certModal.hidden) certModal.hidden = true;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     11. Copy Email
+     ------------------------------------------------------------------------ */
+  const copyBtn = document.getElementById("copyEmailBtn");
+  const copyLbl = document.getElementById("copyEmailLabel");
+  if (copyBtn && copyLbl) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(copyBtn.getAttribute("data-email"));
+        copyLbl.textContent = "Copied!";
+        setTimeout(() => (copyLbl.textContent = "Copy Email"), 1800);
+      } catch {
+        copyLbl.textContent = "shaikhsaima4422@gmail.com";
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     12. Scroll Reveal
+     ------------------------------------------------------------------------ */
+  const revealEls = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealEls.forEach((el) => obs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+})();
+
+  </script>
+</body>
+</html>

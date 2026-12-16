@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saima Shaikh — AI &amp; Data Science</title>
+  <meta
+    name="description"
+    content="Portfolio of Saima Shaikh — 2nd Year B.Tech AI & Data Science undergraduate at MET Bhujbal Knowledge City, Nashik."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- Live 60fps Fluid Silk Canvas -->
+  <canvas id="mintCanvas" class="mint-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Interactive Studio Cursor -->
+  <div id="studioCursor" class="studio-cursor" aria-hidden="true">
+    <span class="studio-cursor__label" id="studioCursorLabel"></span>
+  </div>
+
+  <!-- Soft Cursor Light Glow -->
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Frosted Ice Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand magnetic" data-strength="0.2">
+        <span class="brand__pulse" aria-hidden="true"></span>
+        <span class="brand__name">Saima Shaikh</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview" class="nav__link magnetic" data-strength="0.16">Overview</a>
+        <a href="#work" class="nav__link magnetic" data-strength="0.16">Projects</a>
+        <a href="#skills" class="nav__link magnetic" data-strength="0.16">Skills</a>
+        <a href="#credentials" class="nav__link magnetic" data-strength="0.16">Credentials</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="nav-cta magnetic" data-strength="0.22">
+          <span>Let’s Connect</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="mobile-drawer__inner">
+        <a href="#overview" class="mobile-drawer__link">Overview</a>
+        <a href="#work" class="mobile-drawer__link">Projects</a>
+        <a href="#skills" class="mobile-drawer__link">Skills</a>
+        <a href="#credentials" class="mobile-drawer__link">Credentials</a>
+        <a href="#contact" class="mobile-drawer__link mobile-drawer__cta">Let’s Connect ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: Bold Kinetic Typography + Frameless Transparent Cutout Portrait -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="status-pill" data-reveal="fade">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span class="mono">B.TECH AI &amp; DATA SCIENCE</span>
+          </div>
+
+          <h1 class="hero__title" aria-label="Saima Shaikh, building with logic and design.">
+            <span class="mask-line">
+              <span class="mask-inner" style="--d: 0.05s">Saima Shaikh</span>
+            </span>
+            <span class="mask-line">
+              <span class="mask-inner" style="--d: 0.14s">
+                building smart
+                <span class="word-rotator" id="wordRotator" aria-live="polite">
+                  <em class="word-rotator__item is-active">solutions.</em>
+                  <em class="word-rotator__item">interfaces.</em>
+                  <em class="word-rotator__item">systems.</em>
+                  <em class="word-rotator__item">web AI.</em>
+                </span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero__lead" data-reveal="up" style="--d: 0.24s">
+            2nd-year B.Tech AI &amp; Data Science undergraduate at
+            <strong>MET Bhujbal Knowledge City, Nashik</strong> — focused on
+            <button type="button" class="mint-trigger is-active" data-mode="dsa">DSA</button>,
+            <button type="button" class="mint-trigger" data-mode="web">Web Development</button>,
+            and
+            <button type="button" class="mint-trigger" data-mode="ai">Artificial Intelligence</button>.
+          </p>
+
+          <div class="hero__insight-box" data-reveal="up" style="--d: 0.3s">
+            <span class="hero__insight-badge mono" id="insightBadge">DSA &amp; CORE LOGIC</span>
+            <span class="hero__insight-text" id="insightText">
+              Clear foundational Data Structures concepts in C &amp; C++, paired with a 100.00% IIT Bombay Spoken Tutorial score.
+            </span>
+          </div>
+
+          <div class="hero__actions" data-reveal="up" style="--d: 0.36s">
+            <a href="#work" class="btn-mint magnetic" data-strength="0.2">
+              <span>Explore Projects</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://github.com/saimashaikh-42" target="_blank" rel="noopener noreferrer" class="btn-ice magnetic" data-strength="0.18">
+              GitHub ↗
+            </a>
+            <a href="https://www.linkedin.com/in/saima-shaikh-89185a41b/" target="_blank" rel="noopener noreferrer" class="btn-ice magnetic" data-strength="0.18">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Frameless Cutout Portrait (Transparent PNG over Soft Mint & Ice Aura) -->
+        <div class="hero__portrait" data-reveal="fade" style="--d: 0.16s">
+          <div class="portrait-stage">
+            <div class="portrait-aura" aria-hidden="true"></div>
+            <div class="portrait-cutout" id="portraitParallax">
+              <img
+                src="assets/saima-portrait.png"
+                alt="Saima Shaikh"
+                class="portrait-img"
+              />
+            </div>
+            <!-- Floating Frosted Glass Pill (Tucked at bottom, zero face overlap) -->
+            <div class="floating-glass tilt-card" data-reveal="up" style="--d: 0.38s">
+              <span class="floating-glass__dot" aria-hidden="true"></span>
+              <div>
+                <strong class="floating-glass__title">DSA · Web Dev · AI</strong>
+                <span class="floating-glass__sub">MET BKC · Nashik</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC RIBBON -->
+    <div class="mint-ribbon" aria-hidden="true">
+      <div class="mint-ribbon__track">
+        <span>Data Structures (DSA)</span><i>✦</i>
+        <span>Web Development</span><i>✦</i>
+        <span>Artificial Intelligence</span><i>✦</i>
+        <span>Python</span><i>✦</i>
+        <span>C &amp; C++</span><i>✦</i>
+        <span>MET BKC Nashik</span><i>✦</i>
+        <span>Data Structures (DSA)</span><i>✦</i>
+        <span>Web Development</span><i>✦</i>
+        <span>Artificial Intelligence</span><i>✦</i>
+        <span>Python</span><i>✦</i>
+        <span>C &amp; C++</span><i>✦</i>
+        <span>MET BKC Nashik</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- OVERVIEW: INTERACTIVE 3D BENTO & FOCUS VISUALIZER -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="overview-grid">
+          <div class="overview-copy" data-reveal="up">
+            <h2 class="sec-title">
+              Building clean foundations across <em>code, web &amp; AI.</em>
+            </h2>
+            <p class="lead-copy">
+              Admitted in <strong>2025</strong> to <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong> at
+              <strong>MET Bhujbal Knowledge City, Nashik</strong> (graduating <strong>2029</strong>), I’m focused on strengthening core engineering fundamentals.
+            </p>
+            <p class="muted-copy">
+              My core interests span <strong>Data Structures (DSA)</strong> — where my foundational concepts are clear — alongside <strong>Web Development</strong> and practical <strong>AI</strong> applications like <em>Yatri Mitra AI</em>.
+            </p>
+          </div>
+
+          <!-- 3D Tilt Bento Grid -->
+          <div class="bento-grid" data-reveal="up" style="--d: 0.12s">
+            <div class="bento-card tilt-card">
+              <div class="bento-card__head">
+                <span class="mono">ACADEMIC TRACK</span>
+                <span class="mint-chip">2025 — 2029</span>
+              </div>
+              <h3>B.Tech AI &amp; Data Science</h3>
+              <p>MET Bhujbal Knowledge City, Nashik · Admitted 2025 · Class of 2029</p>
+              <div class="stat-trio">
+                <div>
+                  <span class="stat-trio__num">2nd</span>
+                  <span class="stat-trio__lbl">Year</span>
+                </div>
+                <div>
+                  <span class="stat-trio__num">6</span>
+                  <span class="stat-trio__lbl">Core Tools</span>
+                </div>
+                <div>
+                  <span class="stat-trio__num">4</span>
+                  <span class="stat-trio__lbl">Credentials</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-card tilt-card bento-card--lens">
+              <div class="bento-card__head">
+                <span class="mono">FOCUS EXPLORER</span>
+                <div class="lens-pills" role="tablist" aria-label="Focus mode">
+                  <button type="button" class="lens-pill is-active" data-lens="dsa">DSA</button>
+                  <button type="button" class="lens-pill" data-lens="web">Web Dev</button>
+                  <button type="button" class="lens-pill" data-lens="ai">AI</button>
+                </div>
+              </div>
+              <div class="lens-content">
+                <div>
+                  <h4 id="lensTitle">Clear DSA Foundations</h4>
+                  <p id="lensDesc">
+                    Solid grasp of core Data Structures concepts in C and C++, backed by a 100.00% IIT Bombay Advanced C++ score.
+                  </p>
+                </div>
+                <svg viewBox="0 0 190 88" class="lens-chart" id="lensSvg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0e0e0e" stop-opacity="0.22"/>
+                      <stop offset="100%" stop-color="#0e0e0e" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="lens-area" id="lensArea" d="M12,60 C46,56 64,24 96,34 C128,44 146,14 178,18 L178,78 L12,78 Z" fill="url(#areaGrad)"/>
+                  <path class="lens-line" id="lensLine" d="M12,60 C46,56 64,24 96,34 C128,44 146,14 178,18" fill="none" stroke="#0e0e0e" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle class="lens-node" cx="12" cy="60" r="3.8"/>
+                  <circle class="lens-node" cx="96" cy="34" r="3.8"/>
+                  <circle class="lens-node" cx="178" cy="18" r="4.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL MANIFESTO BAND (Obsidian Black & Cream Contrast) -->
+    <section class="manifesto-band" aria-label="Engineering philosophy">
+      <div class="container manifesto-inner" data-reveal="up">
+        <p class="manifesto-quote">
+          “Strong fundamentals in <em>DSA</em>, thoughtful <em>web interfaces</em>, and purposeful <em>AI</em> turn ideas into real products.”
+        </p>
+        <div class="manifesto-meta">
+          <span class="mono">SAIMA SHAIKH</span>
+          <span class="manifesto-dot" aria-hidden="true"></span>
+          <span class="mono">DSA · WEB DEVELOPMENT · AI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="section section--ice" id="work">
+      <div class="container">
+        <div class="sec-intro" data-reveal="up">
+          <h2 class="sec-title">Featured <em>project.</em></h2>
+          <p class="muted-copy">Combining AI logic and clean web interfaces into practical real-world solutions.</p>
+        </div>
+
+        <div class="projects-grid" id="projectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL TOOLKIT -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="skills-head" data-reveal="up">
+          <div>
+            <h2 class="sec-title">Languages &amp; <em>core stack.</em></h2>
+            <p class="muted-copy">Foundational programming paired with interactive web craft.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter skills" id="skillFilterBar">
+            <div class="filter-bar__thumb" id="filterThumb" aria-hidden="true"></div>
+            <button type="button" class="filter-btn is-active" data-filter="all">All (6)</button>
+            <button type="button" class="filter-btn" data-filter="dsa">DSA &amp; Core</button>
+            <button type="button" class="filter-btn" data-filter="web">Web Dev</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Python</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+    <section class="section section--ice" id="credentials">
+      <div class="container">
+        <div class="sec-intro" data-reveal="up">
+          <h2 class="sec-title">Credentials &amp; <em>achievements.</em></h2>
+          <p class="muted-copy">Verified technical certifications, entrepreneurship challenges, and collegiate competitions — click <strong>View Certificate</strong> on any card to open the original certificate.</p>
+        </div>
+
+        <div class="credentials-grid" id="credentialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-bento tilt-card" data-reveal="up">
+          <div>
+            <h2 class="contact-title">
+              Let’s build something <em>clear &amp; impactful</em> together.
+            </h2>
+            <p class="muted-copy">
+              Open to internships, DSA &amp; Web Development projects, and AI collaborations.
+            </p>
+            <div class="email-row">
+              <a href="mailto:shaikhsaima4422@gmail.com" class="email-link">shaikhsaima4422@gmail.com</a>
+              <button type="button" class="copy-btn magnetic" id="copyEmailBtn" data-email="shaikhsaima4422@gmail.com" data-strength="0.2">
+                <span id="copyEmailLabel">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="social-stack">
+            <a href="https://github.com/saimashaikh-42" target="_blank" rel="noopener noreferrer" class="social-card magnetic" data-strength="0.12">
+              <span class="mono">GITHUB</span>
+              <strong>@saimashaikh-42</strong>
+              <span>Code repositories &amp; builds ↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/saima-shaikh-89185a41b/" target="_blank" rel="noopener noreferrer" class="social-card magnetic" data-strength="0.12">
+              <span class="mono">LINKEDIN</span>
+              <strong>Saima Shaikh</strong>
+              <span>Academic &amp; professional profile ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Saima Shaikh · B.Tech AI &amp; Data Science · MET BKC, Nashik</span>
+      <a href="#top" class="back-top magnetic" data-strength="0.2">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="certModal" hidden role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-panel">
+      <div class="modal-panel__head">
+        <div>
+          <span class="mono" id="certModalType">CREDENTIAL</span>
+          <h3 id="certModalTitle">Document Preview</h3>
+        </div>
+        <button type="button" class="modal-close" id="certModalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-panel__body" id="certModalBody"></div>
+    </div>
+  </div>
+
+  <script src="assets/portfolio-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
